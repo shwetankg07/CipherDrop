@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --term-bg: #0d0d0d;
+  --term-fg: #00ff00; /* Hacker Green by default */
+  --term-muted: #005a00;
+  --term-error: #ff003c;
+  --term-blue: #0088ff;
+  --term-font: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--term-bg);
+  color: var(--term-fg);
+  font-family: var(--term-font);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+/* CRT Scanline Effect (subtle) */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--term-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.terminal-container {
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.cli-input-wrapper {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.cli-prompt {
+  color: var(--term-blue);
+  margin-right: 0.5rem;
+  font-weight: bold;
+}
+
+.cli-input {
+  background: transparent;
+  border: none;
+  color: var(--term-fg);
+  font-family: var(--term-font);
+  font-size: 16px;
+  flex-grow: 1;
+  outline: none;
+  caret-color: var(--term-fg);
+}
+
+.cli-input::placeholder {
+  color: var(--term-muted);
+}
+
+.error-text {
+  color: var(--term-error);
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+/* ASCII Progress Bar styling */
+.progress-bar {
+  white-space: pre;
+  font-family: var(--term-font);
+  margin-top: 0.5rem;
+  color: var(--term-blue);
+}
+
+button.term-btn {
+  background: transparent;
+  color: var(--term-fg);
+  border: 1px solid var(--term-fg);
+  padding: 0.5rem 1rem;
+  font-family: var(--term-font);
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+button.term-btn:hover {
+  background: var(--term-fg);
+  color: var(--term-bg);
+}
