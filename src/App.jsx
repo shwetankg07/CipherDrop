@@ -14,18 +14,19 @@ function Nav({ user }) {
 
   return (
     <nav style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--term-muted)', paddingBottom: '0.75rem' }}>
-      <Link to="/" style={{ color: location.pathname === '/' ? 'var(--term-fg)' : 'var(--term-muted)', textDecoration: 'none' }}>
-        [TERMINAL]
-      </Link>
-      {user && (
-        <Link to="/dashboard" style={{ color: location.pathname === '/dashboard' ? 'var(--term-fg)' : 'var(--term-muted)', textDecoration: 'none' }}>
-          [VAULT]
-        </Link>
-      )}
-      {!user && (
-        <Link to="/auth" style={{ color: location.pathname === '/auth' ? 'var(--term-fg)' : 'var(--term-muted)', textDecoration: 'none' }}>
+      {user ? (
+        <>
+          <Link to="/" style={{ color: location.pathname === '/' ? 'var(--term-fg)' : 'var(--term-muted)', textDecoration: 'none' }}>
+            [TERMINAL]
+          </Link>
+          <Link to="/dashboard" style={{ color: location.pathname === '/dashboard' ? 'var(--term-fg)' : 'var(--term-muted)', textDecoration: 'none' }}>
+            [VAULT]
+          </Link>
+        </>
+      ) : (
+        <span style={{ color: 'var(--term-fg)', textDecoration: 'none' }}>
           [LOGIN]
-        </Link>
+        </span>
       )}
     </nav>
   );
@@ -74,7 +75,7 @@ function App() {
         <main>
           <Nav user={user} />
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={user ? <Home /> : <Auth />} />
             <Route path="/drop/:id" element={<Drop />} />
             <Route path="/auth" element={user ? <Home /> : <Auth />} />
             <Route path="/dashboard" element={user ? <Dashboard /> : <Auth />} />
