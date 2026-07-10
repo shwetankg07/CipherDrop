@@ -1,9 +1,11 @@
 # CipherDrop
 
-Secure Zero-Knowledge File Transfer Protocol.
+**Secure, zero-knowledge file transfer that keeps your data yours.**
 
 ### Overview
-CipherDrop is a private file-sharing utility that ensures your data remains encrypted from end to end. By leveraging client-side encryption, your files are secured before they ever reach the cloud.
+CipherDrop is a private file-sharing app built on a simple principle: the server should never be able to read what you send. Every file is encrypted **inside your browser** with AES-256-GCM *before* it's ever uploaded — so what lands in the cloud is nothing but unreadable ciphertext. No plaintext, no keys, no exceptions.
+
+The magic is in the link. When you share a file, the decryption key is tucked into the URL's hash fragment (`#`) — the one part of a URL that browsers **never** transmit to the server. Only someone with the full link can unlock the file, and the service hosting it is mathematically incapable of peeking inside. Files are stored ephemerally and automatically shredded after a set expiry window, leaving no lingering trace.
 
 ### Core Features
 - **Zero-Knowledge Architecture:** The server never sees your plaintext data or your decryption keys.
